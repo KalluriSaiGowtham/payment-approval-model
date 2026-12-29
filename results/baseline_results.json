@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "n": 5000,
+    "seed": 42,
+    "approval_rate": 0.7184
+  },
+  "split": {
+    "train": 3750,
+    "test": 1250,
+    "seed": 7
+  },
+  "model": "logistic regression (numpy, full-batch GD, standardized features)",
+  "test_auc": 0.7028,
+  "thresholds": [
+    {
+      "threshold": 0.3,
+      "approval_rate_predicted": 0.9848,
+      "decline_precision": 0.6842,
+      "decline_recall": 0.0358,
+      "accuracy": 0.7152
+    },
+    {
+      "threshold": 0.5,
+      "approval_rate_predicted": 0.908,
+      "decline_precision": 0.6348,
+      "decline_recall": 0.2011,
+      "accuracy": 0.7344
+    },
+    {
+      "threshold": 0.7,
+      "approval_rate_predicted": 0.6392,
+      "decline_precision": 0.4435,
+      "decline_recall": 0.551,
+      "accuracy": 0.6688
+    }
+  ],
+  "coefficients": {
+    "amount": -0.0638,
+    "amount_ratio": -0.3661,
+    "velocity_1h": -0.2951,
+    "merchant_risk": -0.3262,
+    "foreign": -0.1876,
+    "night": -0.2701,
+    "card_present": 0.052,
+    "chip": 0.2345
+  }
+}
