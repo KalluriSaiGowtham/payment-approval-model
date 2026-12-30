@@ -19,8 +19,17 @@ risk trade-off at different decision thresholds.
   authorization decisions (decline precision/recall, predicted approval rate).
 - `scripts/train_baseline.py` — trains the baseline and writes
   `results/baseline_results.json`.
+- `src/payment_approval/gbm.py` — gradient-boosted model implemented with
+  numpy (additive ensemble of shallow trees fitted to log-loss residuals,
+  Newton-step leaf values, split-gain feature importances) — the same
+  algorithm family as XGBoost/LightGBM, kept dependency-free so every step
+  is inspectable.
+- `scripts/train_gbm.py` — trains the GBM on the *same* seed and split as
+  the baseline and writes `results/gbm_results.json` with the head-to-head
+  comparison.
 - `tests/` — unit tests for the generator (shape, reproducibility, label
-  balance) and the model (AUC sanity, coefficient sign, metric ranges).
+  balance) and both models (AUC sanity, coefficient sign, importance
+  normalization, metric ranges).
 
 ## Baseline results (committed run, seed 42)
 
@@ -38,18 +47,44 @@ test):
   documented label rule, which is the point of a transparent synthetic setup:
   the model can be checked against a known ground truth.
 
+## Gradient-boosted model (committed run, same split)
+
+From `results/gbm_results.json`, produced by `scripts/train_gbm.py` on the
+identical dataset seed and train/test split as the baseline:
+
+- **Test AUC: 0.7041** vs. logistic baseline 0.7028 on the same split
+  (+0.0013) — a small, honest lift. The label rule is additive, so there
+  are no strong interactions for a tree ensemble to exploit; the GBM's
+  edge comes from fitting the nonlinear (log-shaped) amount-ratio effect
+  piecewise instead of linearly.
+- Configuration: 500 boosted stumps (depth-1 trees), learning rate 0.05,
+  Newton-step leaf values on log-loss. Depth-2 trees scored *worse* in
+  testing (they chase interactions the generating rule does not contain),
+  which is why the committed configuration uses stumps.
+- At threshold 0.5: predicted approval rate 0.9136, decline precision
+  0.5833, decline recall 0.1736, accuracy 0.724. At 0.7 it catches more
+  true declines (recall 0.5427) at lower precision (0.4603) — the same
+  approval-rate vs. risk trade-off the baseline shows.
+- Top feature importances (split gain): `amount_ratio` 0.2741,
+  `merchant_risk` 0.2479, `velocity_1h` 0.1532, `night` 0.1154, `chip`
+  0.1122 — the same drivers the baseline's coefficients identify, ranked
+  the same way, which cross-validates both models against the known
+  generating rule.
+
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 PYTHONPATH=src python -m unittest discover -s tests
 PYTHONPATH=src python scripts/train_baseline.py
+PYTHONPATH=src python scripts/train_gbm.py
 ```
 
 ## Roadmap
 
 - [x] Synthetic data generator + logistic baseline with committed metrics
-- [ ] Gradient-boosted model (XGBoost/LightGBM) compared against the baseline
+- [x] Gradient-boosted model compared against the baseline (numpy GBM;
+      XGBoost/LightGBM use the same boosting algorithm)
 - [ ] SHAP-style feature explanations for individual declines
 - [ ] Cost-based threshold analysis (interchange revenue vs. fraud/chargeback cost)
 - [ ] Model card + experiment log

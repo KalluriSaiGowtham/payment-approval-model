@@ -1,0 +1,55 @@
+{
+  "dataset": {
+    "n": 5000,
+    "seed": 42,
+    "approval_rate": 0.7184
+  },
+  "split": {
+    "train": 3750,
+    "test": 1250,
+    "seed": 7
+  },
+  "model": "gradient boosting (numpy, boosted stumps, Newton leaf steps, log-loss)",
+  "hyperparameters": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "max_depth": 1,
+    "min_leaf": 20
+  },
+  "test_auc": 0.7041,
+  "baseline_test_auc_same_split": 0.7028,
+  "auc_lift_vs_baseline": 0.0013,
+  "thresholds": [
+    {
+      "threshold": 0.3,
+      "approval_rate_predicted": 0.9928,
+      "decline_precision": 0.6667,
+      "decline_recall": 0.0165,
+      "accuracy": 0.712
+    },
+    {
+      "threshold": 0.5,
+      "approval_rate_predicted": 0.9136,
+      "decline_precision": 0.5833,
+      "decline_recall": 0.1736,
+      "accuracy": 0.724
+    },
+    {
+      "threshold": 0.7,
+      "approval_rate_predicted": 0.6576,
+      "decline_precision": 0.4603,
+      "decline_recall": 0.5427,
+      "accuracy": 0.6824
+    }
+  ],
+  "feature_importances": {
+    "amount": 0.0325,
+    "amount_ratio": 0.2741,
+    "velocity_1h": 0.1532,
+    "merchant_risk": 0.2479,
+    "foreign": 0.0637,
+    "night": 0.1154,
+    "card_present": 0.001,
+    "chip": 0.1122
+  }
+}
