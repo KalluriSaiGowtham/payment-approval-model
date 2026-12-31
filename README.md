@@ -27,9 +27,18 @@ risk trade-off at different decision thresholds.
 - `scripts/train_gbm.py` — trains the GBM on the *same* seed and split as
   the baseline and writes `results/gbm_results.json` with the head-to-head
   comparison.
+- `src/payment_approval/cost.py` — cost-based threshold analysis: net
+  value of a threshold = interchange earned on approved good
+  transactions minus expected loss on approved bad ones, under two
+  documented illustrative parameters (see the section below).
+- `scripts/analyze_thresholds.py` — sweeps thresholds 0.05–0.95 for
+  both models on the same split and writes
+  `results/threshold_results.json`, including a sensitivity table over
+  the assumed loss rate.
 - `tests/` — unit tests for the generator (shape, reproducibility, label
-  balance) and both models (AUC sanity, coefficient sign, importance
-  normalization, metric ranges).
+  balance), both models (AUC sanity, coefficient sign, importance
+  normalization, metric ranges), and the cost math (hand-computed net
+  value, monotonic approval rate, sweep maximum).
 
 ## Baseline results (committed run, seed 42)
 
@@ -71,6 +80,30 @@ identical dataset seed and train/test split as the baseline:
   the same way, which cross-validates both models against the known
   generating rule.
 
+## Cost-based threshold analysis (committed run, same split)
+
+From `results/threshold_results.json`, produced by
+`scripts/analyze_thresholds.py`. Assumptions (illustrative parameters,
+documented in `cost.py`, not measured values): interchange revenue of
+1.5% of amount on an approved good transaction, and an expected loss of
+5% of amount on an approved bad one.
+
+- **The default 0.5 threshold loses money for both models** under these
+  economics: −$175.04 per 1,000 test attempts (logistic) and −$269.62
+  (GBM). A threshold is a business decision, not a modeling default.
+- **Value-maximizing thresholds:** logistic at **0.80** earns
+  **+$80.12 per 1,000** (predicted approval rate 0.3448, decline recall
+  0.8375); GBM at **0.75** earns **+$63.77 per 1,000** (approval rate
+  0.5104). The logistic model wins on amount-weighted value despite
+  its slightly lower AUC (0.7028 vs. 0.7041) — AUC ranks transactions,
+  but dollars weight them by amount, and the two rankings need not
+  agree.
+- **Sensitivity:** as the assumed loss rate rises (0.02 → 0.05 → 0.10),
+  the optimal threshold rises with it (logistic: 0.55 → 0.80 → 0.85)
+  and the best achievable value falls ($232.14 → $80.12 → $22.86 per
+  1,000). At a 0.25 loss rate the optimum is to decline everything —
+  under those economics this model should not be deployed at all.
+
 ## Run it
 
 ```bash
@@ -78,6 +111,7 @@ pip install -r requirements.txt
 PYTHONPATH=src python -m unittest discover -s tests
 PYTHONPATH=src python scripts/train_baseline.py
 PYTHONPATH=src python scripts/train_gbm.py
+PYTHONPATH=src python scripts/analyze_thresholds.py
 ```
 
 ## Roadmap
@@ -86,7 +120,7 @@ PYTHONPATH=src python scripts/train_gbm.py
 - [x] Gradient-boosted model compared against the baseline (numpy GBM;
       XGBoost/LightGBM use the same boosting algorithm)
 - [ ] SHAP-style feature explanations for individual declines
-- [ ] Cost-based threshold analysis (interchange revenue vs. fraud/chargeback cost)
+- [x] Cost-based threshold analysis (interchange revenue vs. fraud/chargeback cost)
 - [ ] Model card + experiment log
 
 ## Data note
