@@ -35,10 +35,20 @@ risk trade-off at different decision thresholds.
   both models on the same split and writes
   `results/threshold_results.json`, including a sensitivity table over
   the assumed loss rate.
+- `src/payment_approval/explain.py` — per-transaction feature
+  explanations in log-odds space. Both models are additive, so the
+  decomposition is *exact* (the property SHAP formalizes): logistic
+  contributions are `coef_j * (x_j - mean_j) / std_j`; GBM stump outputs
+  are attributed to each stump's split feature.
+- `scripts/explain_declines.py` — explains sample declines with both
+  models and writes `results/explanations.json`, including global
+  mean-|contribution| rankings over the test set.
 - `tests/` — unit tests for the generator (shape, reproducibility, label
   balance), both models (AUC sanity, coefficient sign, importance
-  normalization, metric ranges), and the cost math (hand-computed net
-  value, monotonic approval rate, sweep maximum).
+  normalization, metric ranges), the cost math (hand-computed net
+  value, monotonic approval rate, sweep maximum), and the explanations
+  (contributions sum exactly to each model's score, average transaction
+  has zero logistic contributions, driver signs and ranking).
 
 ## Baseline results (committed run, seed 42)
 
@@ -104,6 +114,30 @@ documented in `cost.py`, not measured values): interchange revenue of
   1,000). At a 0.25 loss rate the optimum is to decline everything —
   under those economics this model should not be deployed at all.
 
+## Feature explanations (committed run, same split)
+
+From `results/explanations.json`, produced by
+`scripts/explain_declines.py`. Every explanation satisfies
+`base value + sum(contributions) = score` exactly — contributions are in
+log-odds, so −1.0 multiplies the approval odds by about 0.37.
+
+- **The two models explain themselves the same way.** Global mean
+  |contribution| over the 1,250 test rows ranks `merchant_risk` first
+  for both (logistic 0.2789, GBM 0.3273), followed by `velocity_1h` /
+  `amount_ratio` and `chip` — the same drivers as the baseline
+  coefficients and the GBM split-gain importances, now measured per
+  transaction instead of globally.
+- **Example decline** (test row 25, truly declined): approval
+  probability 0.3398 (logistic) / 0.2926 (GBM). Top decline drivers
+  agree across both models: `merchant_risk` 0.85 (−0.5951 / −0.5757),
+  `night` (−0.5434 / −0.4988), and no chip (−0.3032 / −0.3136).
+- **Where they disagree is also informative:** test row 22 has an
+  extreme `amount_ratio` of 10.17. The logistic model charges it
+  −2.3762 log-odds (probability 0.2671) because its effect is linear in
+  the standardized feature; the GBM charges only −0.8612 (probability
+  0.5672) because stumps cap the effect at the highest split threshold —
+  the piecewise vs. linear difference behind Day 10's design note.
+
 ## Run it
 
 ```bash
@@ -112,6 +146,7 @@ PYTHONPATH=src python -m unittest discover -s tests
 PYTHONPATH=src python scripts/train_baseline.py
 PYTHONPATH=src python scripts/train_gbm.py
 PYTHONPATH=src python scripts/analyze_thresholds.py
+PYTHONPATH=src python scripts/explain_declines.py
 ```
 
 ## Roadmap
@@ -119,7 +154,8 @@ PYTHONPATH=src python scripts/analyze_thresholds.py
 - [x] Synthetic data generator + logistic baseline with committed metrics
 - [x] Gradient-boosted model compared against the baseline (numpy GBM;
       XGBoost/LightGBM use the same boosting algorithm)
-- [ ] SHAP-style feature explanations for individual declines
+- [x] SHAP-style feature explanations for individual declines (exact
+      additive decomposition — both models are additive in log-odds)
 - [x] Cost-based threshold analysis (interchange revenue vs. fraud/chargeback cost)
 - [ ] Model card + experiment log
 

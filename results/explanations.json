@@ -1,0 +1,498 @@
+{
+  "dataset": {
+    "n": 5000,
+    "seed": 42
+  },
+  "split": {
+    "train": 3750,
+    "test": 1250,
+    "seed": 7
+  },
+  "method": "Exact additive decomposition in log-odds space: logistic contributions are coef_j * (x_j - mean_j) / std_j with the intercept as base value; GBM stump outputs are attributed to each stump's split feature with the initial log-odds as base value. base + sum(contributions) == score for every row.",
+  "declined_examples_threshold_0.5_logistic": [
+    {
+      "test_index": 9,
+      "true_label": 1,
+      "features": {
+        "amount": 118.603,
+        "amount_ratio": 3.369,
+        "velocity_1h": 0.0,
+        "merchant_risk": 0.85,
+        "foreign": 0.0,
+        "night": 0.0,
+        "card_present": 0.0,
+        "chip": 0.0
+      },
+      "logistic": {
+        "model": "logistic",
+        "base_value": 1.0382,
+        "score_log_odds": -0.1034,
+        "probability": 0.4742,
+        "contributions": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5951,
+            "value": 0.85
+          },
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.5349,
+            "value": 3.369
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3032,
+            "value": 0.0
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": 0.2354,
+            "value": 0.0
+          },
+          {
+            "feature": "night",
+            "contribution": 0.1343,
+            "value": 0.0
+          },
+          {
+            "feature": "card_present",
+            "contribution": -0.0856,
+            "value": 0.0
+          },
+          {
+            "feature": "foreign",
+            "contribution": 0.0468,
+            "value": 0.0
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.0393,
+            "value": 118.603
+          }
+        ],
+        "top_decline_drivers": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5951
+          },
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.5349
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3032
+          }
+        ]
+      },
+      "gbm": {
+        "model": "gbm",
+        "base_value": 0.9511,
+        "score_log_odds": 0.0425,
+        "probability": 0.5106,
+        "contributions": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5757,
+            "value": 0.85
+          },
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.5352,
+            "value": 3.369
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3136,
+            "value": 0.0
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": 0.2599,
+            "value": 0.0
+          },
+          {
+            "feature": "night",
+            "contribution": 0.1385,
+            "value": 0.0
+          },
+          {
+            "feature": "amount",
+            "contribution": 0.0834,
+            "value": 118.603
+          },
+          {
+            "feature": "foreign",
+            "contribution": 0.0485,
+            "value": 0.0
+          },
+          {
+            "feature": "card_present",
+            "contribution": -0.0143,
+            "value": 0.0
+          }
+        ],
+        "top_decline_drivers": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5757
+          },
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.5352
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3136
+          }
+        ]
+      }
+    },
+    {
+      "test_index": 22,
+      "true_label": 0,
+      "features": {
+        "amount": 413.684,
+        "amount_ratio": 10.1659,
+        "velocity_1h": 1.0,
+        "merchant_risk": 0.05,
+        "foreign": 0.0,
+        "night": 0.0,
+        "card_present": 1.0,
+        "chip": 1.0
+      },
+      "logistic": {
+        "model": "logistic",
+        "base_value": 1.0382,
+        "score_log_odds": -1.0094,
+        "probability": 0.2671,
+        "contributions": [
+          {
+            "feature": "amount_ratio",
+            "contribution": -2.3762,
+            "value": 10.1659
+          },
+          {
+            "feature": "merchant_risk",
+            "contribution": 0.3315,
+            "value": 0.05
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.2492,
+            "value": 413.684
+          },
+          {
+            "feature": "chip",
+            "contribution": 0.1814,
+            "value": 1.0
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": -0.1479,
+            "value": 1.0
+          },
+          {
+            "feature": "night",
+            "contribution": 0.1343,
+            "value": 0.0
+          },
+          {
+            "feature": "foreign",
+            "contribution": 0.0468,
+            "value": 0.0
+          },
+          {
+            "feature": "card_present",
+            "contribution": 0.0316,
+            "value": 1.0
+          }
+        ],
+        "top_decline_drivers": [
+          {
+            "feature": "amount_ratio",
+            "contribution": -2.3762
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.2492
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": -0.1479
+          }
+        ]
+      },
+      "gbm": {
+        "model": "gbm",
+        "base_value": 0.9511,
+        "score_log_odds": 0.2706,
+        "probability": 0.5672,
+        "contributions": [
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.8612,
+            "value": 10.1659
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.2928,
+            "value": 413.684
+          },
+          {
+            "feature": "merchant_risk",
+            "contribution": 0.2547,
+            "value": 0.05
+          },
+          {
+            "feature": "chip",
+            "contribution": 0.2083,
+            "value": 1.0
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": -0.1827,
+            "value": 1.0
+          },
+          {
+            "feature": "night",
+            "contribution": 0.1385,
+            "value": 0.0
+          },
+          {
+            "feature": "foreign",
+            "contribution": 0.0485,
+            "value": 0.0
+          },
+          {
+            "feature": "card_present",
+            "contribution": 0.0062,
+            "value": 1.0
+          }
+        ],
+        "top_decline_drivers": [
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.8612
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.2928
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": -0.1827
+          }
+        ]
+      }
+    },
+    {
+      "test_index": 25,
+      "true_label": 0,
+      "features": {
+        "amount": 223.2106,
+        "amount_ratio": 1.6807,
+        "velocity_1h": 1.0,
+        "merchant_risk": 0.85,
+        "foreign": 0.0,
+        "night": 1.0,
+        "card_present": 1.0,
+        "chip": 0.0
+      },
+      "logistic": {
+        "model": "logistic",
+        "base_value": 1.0382,
+        "score_log_odds": -0.6642,
+        "probability": 0.3398,
+        "contributions": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5951,
+            "value": 0.85
+          },
+          {
+            "feature": "night",
+            "contribution": -0.5434,
+            "value": 1.0
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3032,
+            "value": 0.0
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": -0.1479,
+            "value": 1.0
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.1137,
+            "value": 223.2106
+          },
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.0776,
+            "value": 1.6807
+          },
+          {
+            "feature": "foreign",
+            "contribution": 0.0468,
+            "value": 0.0
+          },
+          {
+            "feature": "card_present",
+            "contribution": 0.0316,
+            "value": 1.0
+          }
+        ],
+        "top_decline_drivers": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5951
+          },
+          {
+            "feature": "night",
+            "contribution": -0.5434
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3032
+          }
+        ]
+      },
+      "gbm": {
+        "model": "gbm",
+        "base_value": 0.9511,
+        "score_log_odds": -0.883,
+        "probability": 0.2926,
+        "contributions": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5757,
+            "value": 0.85
+          },
+          {
+            "feature": "night",
+            "contribution": -0.4988,
+            "value": 1.0
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3136,
+            "value": 0.0
+          },
+          {
+            "feature": "amount",
+            "contribution": -0.2928,
+            "value": 223.2106
+          },
+          {
+            "feature": "velocity_1h",
+            "contribution": -0.1827,
+            "value": 1.0
+          },
+          {
+            "feature": "foreign",
+            "contribution": 0.0485,
+            "value": 0.0
+          },
+          {
+            "feature": "amount_ratio",
+            "contribution": -0.0251,
+            "value": 1.6807
+          },
+          {
+            "feature": "card_present",
+            "contribution": 0.0062,
+            "value": 1.0
+          }
+        ],
+        "top_decline_drivers": [
+          {
+            "feature": "merchant_risk",
+            "contribution": -0.5757
+          },
+          {
+            "feature": "night",
+            "contribution": -0.4988
+          },
+          {
+            "feature": "chip",
+            "contribution": -0.3136
+          }
+        ]
+      }
+    }
+  ],
+  "global_mean_abs_contributions": {
+    "logistic": [
+      {
+        "feature": "merchant_risk",
+        "mean_abs_contribution": 0.2789
+      },
+      {
+        "feature": "velocity_1h",
+        "mean_abs_contribution": 0.2544
+      },
+      {
+        "feature": "amount_ratio",
+        "mean_abs_contribution": 0.2397
+      },
+      {
+        "feature": "chip",
+        "mean_abs_contribution": 0.232
+      },
+      {
+        "feature": "night",
+        "mean_abs_contribution": 0.2184
+      },
+      {
+        "feature": "foreign",
+        "mean_abs_contribution": 0.0835
+      },
+      {
+        "feature": "card_present",
+        "mean_abs_contribution": 0.0481
+      },
+      {
+        "feature": "amount",
+        "mean_abs_contribution": 0.0354
+      }
+    ],
+    "gbm": [
+      {
+        "feature": "merchant_risk",
+        "mean_abs_contribution": 0.3273
+      },
+      {
+        "feature": "amount_ratio",
+        "mean_abs_contribution": 0.3142
+      },
+      {
+        "feature": "velocity_1h",
+        "mean_abs_contribution": 0.267
+      },
+      {
+        "feature": "chip",
+        "mean_abs_contribution": 0.252
+      },
+      {
+        "feature": "night",
+        "mean_abs_contribution": 0.2126
+      },
+      {
+        "feature": "foreign",
+        "mean_abs_contribution": 0.0816
+      },
+      {
+        "feature": "amount",
+        "mean_abs_contribution": 0.0564
+      },
+      {
+        "feature": "card_present",
+        "mean_abs_contribution": 0.0087
+      }
+    ]
+  }
+}
