@@ -1,0 +1,34 @@
+[
+  {
+    "experiment": "logistic_baseline",
+    "day": 9,
+    "source_file": "results/baseline_results.json",
+    "question": "Can a transparent logistic model learn the documented synthetic label rule?",
+    "test_auc": 0.7028,
+    "headline": "Test AUC 0.7028; coefficient signs match the label rule."
+  },
+  {
+    "experiment": "gradient_boosting_vs_baseline",
+    "day": 10,
+    "source_file": "results/gbm_results.json",
+    "question": "Does a boosted-tree ensemble beat the logistic baseline on the same split?",
+    "test_auc": 0.7041,
+    "headline": "Test AUC 0.7041 vs baseline 0.7028 (lift +0.0013); the additive label rule leaves little interaction signal for trees to exploit."
+  },
+  {
+    "experiment": "cost_based_thresholds",
+    "day": 11,
+    "source_file": "results/threshold_results.json",
+    "question": "Which decision threshold maximizes amount-weighted net value?",
+    "test_auc": null,
+    "headline": "At the 0.5 default both models lose money per 1,000 attempts (logistic -175.0408, GBM -269.616); best thresholds are 0.8 (logistic) and 0.75 (GBM)."
+  },
+  {
+    "experiment": "exact_explanations",
+    "day": 12,
+    "source_file": "results/explanations.json",
+    "question": "Can each decline be explained exactly, per feature, in log-odds?",
+    "test_auc": null,
+    "headline": "base + sum(contributions) == score holds exactly for both models; top global driver for both is merchant_risk."
+  }
+]
